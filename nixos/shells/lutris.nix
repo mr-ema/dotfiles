@@ -12,7 +12,7 @@ pkgs.mkShell {
 
 
     # Support both 32- and 64-bit applications
-    wineWowPackages.stableFull
+    wineWow64Packages.stableFull
 
     # Support 32-bit only
     wine

@@ -3,7 +3,7 @@
 pkgs.mkShell {
   buildInputs = with pkgs; [
     # Support both 32- and 64-bit applications
-    wineWowPackages.stable
+    wineWow64Packages.stable
 
     # Support 32-bit only
     wine
@@ -15,12 +15,12 @@ pkgs.mkShell {
     wine64
 
     # Wine-staging (version with experimental features)
-    wineWowPackages.staging
+    wineWow64Packages.staging
 
     # Winetricks (all versions)
     winetricks
 
     # Native Wayland support (unstable)
-    wineWowPackages.waylandFull
+    wineWow64Packages.waylandFull
   ];
 }
