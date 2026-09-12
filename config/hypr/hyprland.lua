@@ -49,9 +49,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in = 2,
-        gaps_out = 30,
+        gaps_out = 12,
 
-        border_size = 3,
+        border_size = 2,
 
         ["col.active_border"] = {
             colors = {
@@ -70,7 +70,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 6,
+        rounding = 45,
         rounding_power = 1,
 
         active_opacity = 1.0,
