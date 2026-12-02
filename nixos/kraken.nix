@@ -56,7 +56,7 @@
       [ bat tldr entr ]
       [ libreoffice ]
       [ (unstable.oh-my-posh) (unstable.fzf) ]
-      [ opencode ollama]
+      [ (unstable.opencode) (unstable.ollama) ]
 
       # [Image - Video] Stuff
       [ ffmpeg imagemagick flameshot ]
