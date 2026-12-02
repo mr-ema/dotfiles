@@ -5,7 +5,7 @@
 local TERMINAL          = "kitty"
 local FILE_MANAGER      = "nautilus"
 local MENU              = "wofi --show drun"
-local MAIN_MOD          = "ALT"
+local MAIN_MOD          = "SUPER"
 local BROWSER           = "firefox"
 
 
