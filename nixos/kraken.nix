@@ -20,6 +20,12 @@
     nerd-fonts.jetbrains-mono
   ];
 
+  # Enable the Docker daemon
+  virtualisation.docker.enable = true;
+
+  # AI
+  services.ollama.enable = true;
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages =
@@ -50,6 +56,7 @@
       [ bat tldr entr ]
       [ libreoffice ]
       [ (unstable.oh-my-posh) (unstable.fzf) ]
+      [ opencode ollama]
 
       # [Image - Video] Stuff
       [ ffmpeg imagemagick flameshot ]
