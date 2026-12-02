@@ -1,8 +1,36 @@
 # My custom nixos configuration you can import it in "etc/nixos/configuration.nix"
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
+let
+  unstable = import
+    (fetchTarball {
+      url = "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
+    })
+    {
+      inherit (pkgs.stdenv.hostPlatform) system;
+    };
+in
 {
+  # AI
+  services.ollama = { enable = true; package = unstable.ollama; };
+
+  # Packages
+  environment.systemPackages =
+    with pkgs; builtins.concatLists [
+      [ coreutils openssh glibc xclip wget git curl ]
+
+      [ figlet ripgrep jq ]
+      [ dust btop hyperfine ]
+      [ bat tldr entr ]
+      [ ffmpeg imagemagick flameshot ]
+      [ libreoffice ]
+
+      [ zsh bash ]
+      [ unstable.opencode unstable.ollama ]
+      [ unstable.kitty unstable.neovim ]
+      [ unstable.oh-my-posh unstable.fzf ]
+    ];
   imports =
     [
       # Modules 
@@ -22,48 +50,6 @@
 
   # Enable the Docker daemon
   virtualisation.docker.enable = true;
-
-  # AI
-  services.ollama.enable = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages =
-    let
-      unstable = import
-        (fetchTarball {
-          # Specify the URL or channel of the unstable Nixpkgs
-          url = "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
-        })
-        { };
-    in
-    with pkgs; builtins.concatLists [
-      # Core
-      [ coreutils openssh glibc xclip wget git curl ]
-      [ zsh bash ]
-
-      # Version Control
-      [ git ]
-
-      # Compression
-      [ zip unzip gnutar ]
-
-      # Text manipulation
-      [ figlet ripgrep jq ]
-
-      # Other Tools
-      [ dust btop hyperfine ]
-      [ bat tldr entr ]
-      [ libreoffice ]
-      [ (unstable.oh-my-posh) (unstable.fzf) ]
-      [ (unstable.opencode) (unstable.ollama) ]
-
-      # [Image - Video] Stuff
-      [ ffmpeg imagemagick flameshot ]
-
-      # Terminal - Editor
-      [ (unstable.kitty) (unstable.neovim) ]
-    ];
 
   # Environment variables
   environment.variables.EDITOR = "neovim";
